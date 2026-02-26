@@ -9,17 +9,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        brand: {
-          navy: "#0f172a",
-          teal: "#0d9488",
-          amber: "#f59e0b",
-          cream: "#fefce8",
-          stone: "#fafaf9",
-        },
+        ink: "#1a1a1a",
+        paper: "#f8f6f3",
+        "paper-dark": "#ebe8e3",
+        accent: "#b8522a",
+        "accent-hover": "#9a4524",
+        mute: "#6b6b6b",
+        "mute-light": "#8a8a8a",
+        navy: "#1e3a5f",
+        "navy-light": "#2c5282",
       },
       fontFamily: {
-        display: ["var(--font-outfit)", "system-ui", "sans-serif"],
-        body: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
+        display: ["Lora", "Georgia", "serif"],
+        body: ["Source Sans 3", "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        "display-lg": ["2.75rem", { lineHeight: "1.15", letterSpacing: "-0.02em" }],
+        "display-md": ["2rem", { lineHeight: "1.2", letterSpacing: "-0.01em" }],
+      },
+      maxWidth: {
+        content: "65ch",
+        wide: "52rem",
+        "7xl": "80rem",
+        "screen": "100vw",
       },
     },
   },

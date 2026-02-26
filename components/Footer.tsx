@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HiOutlineGlobeAlt, HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker } from "react-icons/hi";
+import { HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker } from "react-icons/hi";
 import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedinIn } from "react-icons/fa";
 
 const quickLinks = [
@@ -12,9 +12,9 @@ const quickLinks = [
 ];
 
 const legalLinks = [
-  { href: "#", label: "Privacy Policy" },
-  { href: "#", label: "Terms of Service" },
-  { href: "#", label: "Cancellation Policy" },
+  { href: "#", label: "Privacy" },
+  { href: "#", label: "Terms" },
+  { href: "#", label: "Cancellation" },
 ];
 
 const socialLinks = [
@@ -28,27 +28,23 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-stone-200 bg-brand-navy text-stone-300">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {/* Brand column */}
-          <div>
-            <Link href="/" className="flex items-center gap-2 font-display text-lg font-bold text-white">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-teal text-white">
-                <HiOutlineGlobeAlt className="h-5 w-5" />
-              </span>
+    <footer className="site-footer border-t border-white/10 text-white" style={{ backgroundColor: "#1e3a5f", color: "#fff" }}>
+      <div className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 lg:px-12">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <Link href="/" className="font-display text-lg font-semibold text-white no-underline">
               BookMyJourney
             </Link>
-            <p className="mt-3 text-sm leading-relaxed">
-              Your trusted travel partner. Discover destinations, book trips, and create memories that last a lifetime.
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/80">
+              We plan journeys, not just trips. Real places, real people, real stories.
             </p>
-            <div className="mt-4 flex gap-3">
+            <div className="mt-6 flex gap-4">
               {socialLinks.map(({ href, icon: Icon, label }) => (
                 <a
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-stone-400 transition hover:bg-brand-teal hover:text-white"
+                  className="text-white/60 transition hover:text-white"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -56,17 +52,14 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick links */}
-          <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-white">
-              Quick Links
-            </h3>
-            <ul className="mt-4 space-y-2">
+          <div className="lg:col-span-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-white/60">Explore</p>
+            <ul className="mt-3 space-y-2">
               {quickLinks.map(({ href, label }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-sm transition hover:text-brand-teal hover:underline"
+                    className="text-sm text-white/80 no-underline transition hover:text-white"
                   >
                     {label}
                   </Link>
@@ -75,25 +68,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
-          <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-white">
-              Contact
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li className="flex items-start gap-2">
-                <HiOutlineLocationMarker className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
+          <div className="lg:col-span-4">
+            <p className="text-xs font-semibold uppercase tracking-widest text-white/60">Contact</p>
+            <ul className="mt-3 space-y-3 text-sm text-white/80">
+              <li className="flex items-start gap-3">
+                <HiOutlineLocationMarker className="mt-0.5 h-4 w-4 shrink-0 text-white/90" />
                 <span>123 Travel Street, Adventure City, AC 12345</span>
               </li>
-              <li className="flex items-center gap-2">
-                <HiOutlinePhone className="h-4 w-4 shrink-0 text-brand-teal" />
-                <a href="tel:+1234567890" className="transition hover:text-brand-teal hover:underline">
+              <li className="flex items-center gap-3">
+                <HiOutlinePhone className="h-4 w-4 shrink-0 text-white/90" />
+                <a href="tel:+1234567890" className="no-underline transition hover:text-white">
                   +1 (234) 567-890
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <HiOutlineMail className="h-4 w-4 shrink-0 text-brand-teal" />
-                <a href="mailto:hello@bookmyjourney.com" className="transition hover:text-brand-teal hover:underline">
+              <li className="flex items-center gap-3">
+                <HiOutlineMail className="h-4 w-4 shrink-0 text-white/90" />
+                <a href="mailto:hello@bookmyjourney.com" className="no-underline transition hover:text-white">
                   hello@bookmyjourney.com
                 </a>
               </li>
@@ -101,15 +91,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Legal row */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="text-sm text-stone-500">
-            © {currentYear} BookMyJourney. All rights reserved.
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-white/50">
+            © {currentYear} BookMyJourney
           </p>
-          <ul className="flex flex-wrap justify-center gap-6 text-sm">
+          <ul className="flex flex-wrap gap-6 text-sm">
             {legalLinks.map(({ href, label }) => (
               <li key={label}>
-                <Link href={href} className="transition hover:text-brand-teal hover:underline">
+                <Link href={href} className="text-white/50 no-underline transition hover:text-white/80">
                   {label}
                 </Link>
               </li>
